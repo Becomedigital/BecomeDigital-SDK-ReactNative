@@ -4,10 +4,10 @@ Instale la SDK en los proyectos nativos de su app y registre el bridge que llama
 
 ## Versiones de las SDK
 
-| Plataforma | Versión fijada en el demo | RC publicada | Requisito mínimo |
-| --- | --- | --- | --- |
-| Android | `3.5.1` | `ai.becomedigital:identity-verification:3.5.4-rc.11` en Maven Central. [Notas de la RC](https://github.com/Becomedigital/BecomeDigitalSDKAutoCaptureOCR-Android/releases/tag/3.5.4-rc.11) | Android 7.0 (API 24), ARMv7 o ARM64 |
-| iOS | `5.3.2` | Producto SPM `BDIdentityVerification`, versión exacta `5.3.5-rc.9`. [Notas de la RC](https://github.com/Becomedigital/BecomeDigitalSDKAutoCaptureOCR-iOS/releases/tag/5.3.5-rc.9) | iOS 16.0 y Xcode compatible con Swift 6.4 |
+| Plataforma | RC utilizada en el demo | Requisito mínimo |
+| --- | --- | --- |
+| Android | `ai.becomedigital:identity-verification:3.5.4-rc.11` en Maven Central. [Notas de la RC](https://github.com/Becomedigital/BecomeDigitalSDKAutoCaptureOCR-Android/releases/tag/3.5.4-rc.11) | Android 7.0 (API 24), ARMv7 o ARM64 |
+| iOS | Producto SPM `BDIdentityVerification`, versión exacta `5.3.5-rc.9`. [Notas de la RC](https://github.com/Becomedigital/BecomeDigitalSDKAutoCaptureOCR-iOS/releases/tag/5.3.5-rc.9) | iOS 16.0 y Xcode compatible con Swift 6.4 |
 
 ## Android con Maven Central
 
@@ -63,6 +63,6 @@ SPM descarga la SDK y sus dependencias. Si migra desde un XCFramework local, qui
 ## Registrar y comprobar el bridge
 
 1. En Android, incorpore las clases Kotlin y registre `BecomePackage()` en `MainApplication`. En iOS, compile `BecomeModule.swift` y `BecomeModuleBridge.m` dentro del target que consume el producto SPM. Consulte el [paso de registro del bridge](../README.md#paso-2-registrar-el-bridge-nativo).
-2. Si su bridge Swift anterior recibía `AnyObject`, use la firma con `BDIdentityVerificationResponse` de la versión `5.3.2`. El ejemplo conserva los campos públicos de la promesa mediante la conversión de la respuesta nativa. Consulte la [adaptación del delegado iOS](../ios/README_BECOME_IOS.md#adaptar-un-bridge-ios-anterior).
+2. Si su bridge Swift anterior recibía `AnyObject`, use la firma con `BDIdentityVerificationResponse` del paquete SPM. El ejemplo conserva los campos públicos de la promesa mediante la conversión de la respuesta nativa. Consulte la [adaptación del delegado iOS](../ios/README_BECOME_IOS.md#adaptar-un-bridge-ios-anterior).
 3. Recompile la app y compruebe que React Native encuentre `NativeModules.BecomeModule.iniciarBecomeSDK`. En el demo esto se muestra como **Bridge nativo conectado**.
 4. Para iniciar la verificación, entregue `jwt` y `verificationResultsJwt` desde su backend, además de `contractId` y `userId`. Maven Central y SPM resuelven las dependencias nativas; el registro del módulo y la llamada JavaScript siguen siendo pasos de la app. Consulte la [guía JWT](AUTENTICACION_JWT.md) y la [validación en dispositivos físicos](VALIDACION.md#prueba-manual-con-jwt).

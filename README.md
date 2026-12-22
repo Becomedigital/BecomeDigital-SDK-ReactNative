@@ -59,7 +59,7 @@ Ambas plataformas exportan `BecomeModule.iniciarBecomeSDK`. El adaptador TypeScr
 
 ## Paso 1 Instalar la SDK en cada proyecto nativo
 
-El demo consume la SDK de Android mediante Maven Central y la de iOS mediante Swift Package Manager (SPM). Para validar Android `3.5.4-rc.11` e iOS `5.3.5-rc.9` en otra app React Native, consulte la [guía de Maven Central y SPM](docs/INSTALACION_NATIVA.md#versiones-de-las-sdk), con los bloques de Gradle, los pasos de Xcode y las notas de cada RC.
+El demo consume Android `3.5.4-rc.11` mediante Maven Central e iOS `5.3.5-rc.9` mediante Swift Package Manager (SPM). Consulte la [guía de Maven Central y SPM](docs/INSTALACION_NATIVA.md#versiones-de-las-sdk) para integrar las mismas SDK en su app React Native.
 
 ### Android
 
@@ -67,7 +67,7 @@ El demo consume la distribución publicada desde Maven Central:
 
 ```groovy
 dependencies {
-    implementation "ai.becomedigital:identity-verification:3.5.1"
+    implementation "ai.becomedigital:identity-verification:3.5.4-rc.11"
     coreLibraryDesugaring "com.android.tools:desugar_jdk_libs:2.1.5"
 }
 ```
@@ -80,7 +80,7 @@ Revise los permisos en [AndroidManifest.xml](android/app/src/main/AndroidManifes
 
 ### iOS
 
-El proyecto fija el paquete `https://github.com/Becomedigital/BecomeDigitalSDKAutoCaptureOCR-iOS.git` en la versión **5.3.2** y enlaza el producto **BDIdentityVerification**. SPM resuelve el binario y las dependencias necesarias; no agregue además el XCFramework local ni productos de captura anteriores.
+El proyecto fija el paquete `https://github.com/Becomedigital/BecomeDigitalSDKAutoCaptureOCR-iOS.git` en la versión **5.3.5-rc.9** y enlaza el producto **BDIdentityVerification**. SPM resuelve el binario y las dependencias necesarias; no agregue además el XCFramework local ni productos de captura anteriores.
 
 Agregue su licencia en `ios/Application/Resources/com.become.blinkid.key.txt`. La fase **Copiar licencia local** la incorpora al demo si existe. El archivo está ignorado por Git; su ausencia se informa como `MISSING_LICENSE_FILES` al iniciar. En su propia app, agréguelo al target y a **Copy Bundle Resources**.
 

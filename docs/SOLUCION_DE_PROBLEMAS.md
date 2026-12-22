@@ -20,9 +20,9 @@ Si aparece `INSTALL_FAILED_UPDATE_INCOMPATIBLE`, ya existe una app con el mismo 
 
 ## Dependencias nativas
 
-Android debe resolver `ai.becomedigital:identity-verification:3.5.1` desde Maven Central. No agregue el AAR local ni las dependencias de captura anteriores al mismo tiempo.
+Android debe resolver `ai.becomedigital:identity-verification:3.5.4-rc.11` desde Maven Central. No agregue el AAR local ni las dependencias de captura anteriores al mismo tiempo.
 
-iOS debe resolver el paquete Become **5.3.2** con Xcode compatible con Swift 6.4 y el producto `BDIdentityVerification` enlazado. Retire las referencias previas al XCFramework local y productos de captura que ya no utiliza. Siga las [versiones de referencia](ARTEFACTOS.md) y las guías nativas enlazadas allí.
+iOS debe resolver el paquete Become **5.3.5-rc.9** con Xcode compatible con Swift 6.4 y el producto `BDIdentityVerification` enlazado. Retire las referencias previas al XCFramework local y productos de captura que ya no utiliza. Siga las [versiones de referencia](ARTEFACTOS.md) y las guías nativas enlazadas allí.
 
 Si CocoaPods falla, compruebe Ruby 3.2.2 o posterior y use `bundle exec pod install`. Si SPM informa un objeto Git ausente, identifique el paquete afectado y repare únicamente su descarga; no cambie versiones para ocultar el problema.
 

@@ -92,7 +92,7 @@ dependencies {
     }
 
     // La distribución publicada incluye las dependencias nativas transitivas.
-    implementation "ai.becomedigital:identity-verification:3.5.1"
+    implementation "ai.becomedigital:identity-verification:3.5.4-rc.11"
 
     // ===== Required: Java 8+ desugaring =====
     coreLibraryDesugaring "com.android.tools:desugar_jdk_libs:2.1.5"

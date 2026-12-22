@@ -11,11 +11,11 @@ Use estas versiones junto con las guías nativas de [Android](https://github.com
 | Android Gradle Plugin / Gradle | 8.12.0 / 8.14.2 |
 | Kotlin / plugin Compose | 2.2.10 / 2.2.10 |
 | Android NDK | 27.1.12297006 |
-| SDK Become para Android | `ai.becomedigital:identity-verification:3.5.1` |
+| SDK Become para Android | `ai.becomedigital:identity-verification:3.5.4-rc.11` |
 | Ruby / CocoaPods / xcodeproj | 3.2.2 o posterior / 1.16.2 / 1.27.0 |
 | iOS mínimo | 16.0 |
 | Herramientas iOS | Xcode compatible con Swift 6.4 |
-| SDK Become para iOS | Producto SPM `BDIdentityVerification`, paquete 5.3.2 |
+| SDK Become para iOS | Producto SPM `BDIdentityVerification`, paquete 5.3.5-rc.9 |
 
 Las dependencias nativas se obtienen desde Maven Central y SPM. Conserve las versiones exactas, `Package.resolved` y `Podfile.lock`. No enlace simultáneamente las SDK locales anteriores y los paquetes publicados.
 

@@ -13,7 +13,7 @@ Integre el producto nativo en el target iOS y registre el bridge que lo expone a
 
 En este demo, coloque la licencia en `ios/Application/Resources/com.become.blinkid.key.txt`. La fase **Copiar licencia local** la incorpora si existe. El archivo está ignorado por Git y no se incluyen licencias nuevas en el repositorio. Puede compilar sin él, pero el inicio informa `MISSING_LICENSE_FILES`.
 
-El demo fija la versión `5.3.2`. Consulte las [versiones del demo y las RC publicadas](../docs/INSTALACION_NATIVA.md#versiones-de-las-sdk).
+Consulte las [versiones de ambas SDK utilizadas en el demo](../docs/INSTALACION_NATIVA.md#versiones-de-las-sdk).
 
 ## Paso 2 Incorporar y exportar el bridge
 
@@ -25,7 +25,7 @@ El bridge exige los dos tokens sin `Bearer` y no permite mezclarlos con credenci
 
 ### Adaptar un bridge iOS anterior
 
-Con el paquete SPM `5.3.2`, implemente el delegado con `BDIVResponseSuccess(bdivResult: BDIdentityVerificationResponse)` y `BDIVResponseError(error: String)`. Si su bridge anterior recibía `AnyObject`, cambie la firma y lea `responseStatus` y `message` en la respuesta tipada. Si el resultado de consulta trae `verification?.urlGetData`, el ejemplo lo entrega como `responseURL`. Use el [adaptador Swift](BecomeDigitalApp/BecomeModule.swift) para conservar el manejo de éxito, pendiente y error en la promesa de JavaScript.
+Con el paquete SPM, implemente el delegado con `BDIVResponseSuccess(bdivResult: BDIdentityVerificationResponse)` y `BDIVResponseError(error: String)`. Si su bridge anterior recibía `AnyObject`, cambie la firma y lea `responseStatus` y `message` en la respuesta tipada. Si el resultado de consulta trae `verification?.urlGetData`, el ejemplo lo entrega como `responseURL`. Use el [adaptador Swift](BecomeDigitalApp/BecomeModule.swift) para conservar el manejo de éxito, pendiente y error en la promesa de JavaScript.
 
 ## Paso 3 Compilar y llamar desde JavaScript
 

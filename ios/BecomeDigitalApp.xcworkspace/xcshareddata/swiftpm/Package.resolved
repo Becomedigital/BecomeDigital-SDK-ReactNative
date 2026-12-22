@@ -60,8 +60,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/Becomedigital/BecomeDigitalSDKAutoCaptureOCR-iOS.git",
       "state" : {
-        "revision" : "8d4626c16424739d288c24c93506a24db0df20d0",
-        "version" : "5.3.2"
+        "revision" : "228203ceed3c5f7e4ca99eb2fb6cc5747fe8de12",
+        "version" : "5.3.5-rc.9"
       }
     },
     {
