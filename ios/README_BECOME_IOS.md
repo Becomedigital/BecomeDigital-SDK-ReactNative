@@ -5,15 +5,15 @@ Integre el producto nativo en el target iOS y registre el bridge que lo expone a
 ## Paso 1 Agregar el paquete y la licencia
 
 1. Configure iOS **16.0 o posterior** y use Xcode compatible con Swift 6.4.
-2. En **File > Add Package Dependencies**, agregue `https://github.com/Becomedigital/BecomeDigitalSDKAutoCaptureOCR-iOS.git` con **Exact Version 5.3.2**.
+2. En **File > Add Package Dependencies**, agregue `https://github.com/Becomedigital/BecomeDigitalSDKAutoCaptureOCR-iOS.git` y seleccione **Exact Version 5.3.5-rc.9**. [Notas de la RC](https://github.com/Becomedigital/BecomeDigitalSDKAutoCaptureOCR-iOS/releases/tag/5.3.5-rc.9).
 3. Agregue el producto **BDIdentityVerification** al target que compila el bridge. SPM resuelve el binario y sus dependencias. Compruebe el producto en **Link Binary With Libraries** y la versión en **Package Dependencies**.
-4. Si migra desde la distribución por archivo, retire el XCFramework local y sus productos enlazados anteriores. Conserve las dependencias que su propia app utiliza directamente. Siga la [instalación nativa](https://github.com/Becomedigital/BecomeDigitalSDKAutoCaptureOCR-iOS/blob/main/INSTALACION.md).
+4. Si migra desde la distribución por archivo, retire el XCFramework local y sus productos enlazados anteriores. Conserve las dependencias que su propia app utiliza directamente. Siga la [instalación nativa](https://github.com/Becomedigital/BecomeDigitalSDKAutoCaptureOCR-iOS/blob/5.3.5-rc.9/INSTALACION.md).
 5. Agregue la licencia `com.become.blinkid.key.txt` emitida para su Bundle ID al target y a **Copy Bundle Resources**.
 6. Declare `NSCameraUsageDescription` en `Info.plist`; agregue ubicación solo si el flujo de su app la requiere.
 
 En este demo, coloque la licencia en `ios/Application/Resources/com.become.blinkid.key.txt`. La fase **Copiar licencia local** la incorpora si existe. El archivo está ignorado por Git y no se incluyen licencias nuevas en el repositorio. Puede compilar sin él, pero el inicio informa `MISSING_LICENSE_FILES`.
 
-Para instalar ambas plataformas en una app React Native existente, consulte la [guía de Maven Central y SPM](../docs/INSTALACION_NATIVA.md).
+El demo fija la versión `5.3.2`. Consulte las [versiones del demo y las RC publicadas](../docs/INSTALACION_NATIVA.md#versiones-de-las-sdk).
 
 ## Paso 2 Incorporar y exportar el bridge
 

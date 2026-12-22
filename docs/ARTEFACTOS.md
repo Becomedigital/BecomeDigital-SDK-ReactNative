@@ -19,7 +19,7 @@ Use estas versiones junto con las guías nativas de [Android](https://github.com
 
 Las dependencias nativas se obtienen desde Maven Central y SPM. Conserve las versiones exactas, `Package.resolved` y `Podfile.lock`. No enlace simultáneamente las SDK locales anteriores y los paquetes publicados.
 
-Consulte los [pasos para configurar Maven Central y SPM en React Native](INSTALACION_NATIVA.md).
+Consulte los pasos de instalación y las [RC publicadas para validar con Maven Central y SPM](INSTALACION_NATIVA.md#versiones-de-las-sdk).
 
 ## Arquitecturas
 

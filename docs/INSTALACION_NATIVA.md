@@ -1,11 +1,13 @@
 # Instalar Become Digital en React Native con Maven Central y SPM
 
-Instale la SDK en los proyectos nativos de su app y registre el bridge que llama desde JavaScript. El demo ya fija las mismas versiones descritas aquí. Use una app React Native con proyectos nativos `android/` e `ios/` y compile de nuevo después de cambiar las dependencias o el bridge.
+Instale la SDK en los proyectos nativos de su app y registre el bridge que llama desde JavaScript. Los pasos usan versiones candidatas publicadas para validar la integración. Use una app React Native con proyectos nativos `android/` e `ios/` y compile de nuevo después de cambiar las dependencias o el bridge.
 
-| Plataforma | Dependencia nativa | Requisito mínimo |
-| --- | --- | --- |
-| Android | Maven Central: `ai.becomedigital:identity-verification:3.5.1` | Android 7.0 (API 24), ARMv7 o ARM64 |
-| iOS | Swift Package Manager (SPM): producto `BDIdentityVerification`, versión exacta `5.3.2` | iOS 16.0 y Xcode compatible con Swift 6.4 |
+## Versiones de las SDK
+
+| Plataforma | Versión fijada en el demo | RC publicada | Requisito mínimo |
+| --- | --- | --- | --- |
+| Android | `3.5.1` | `ai.becomedigital:identity-verification:3.5.4-rc.11` en Maven Central. [Notas de la RC](https://github.com/Becomedigital/BecomeDigitalSDKAutoCaptureOCR-Android/releases/tag/3.5.4-rc.11) | Android 7.0 (API 24), ARMv7 o ARM64 |
+| iOS | `5.3.2` | Producto SPM `BDIdentityVerification`, versión exacta `5.3.5-rc.9`. [Notas de la RC](https://github.com/Becomedigital/BecomeDigitalSDKAutoCaptureOCR-iOS/releases/tag/5.3.5-rc.9) | iOS 16.0 y Xcode compatible con Swift 6.4 |
 
 ## Android con Maven Central
 
@@ -21,7 +23,7 @@ Instale la SDK en los proyectos nativos de su app y registre el bridge que llama
    }
 
    dependencies {
-       implementation "ai.becomedigital:identity-verification:3.5.1"
+       implementation "ai.becomedigital:identity-verification:3.5.4-rc.11"
        coreLibraryDesugaring "com.android.tools:desugar_jdk_libs:2.1.5"
    }
    ```
@@ -35,7 +37,7 @@ Instale la SDK en los proyectos nativos de su app y registre el bridge que llama
    }
 
    dependencies {
-       implementation("ai.becomedigital:identity-verification:3.5.1")
+       implementation("ai.becomedigital:identity-verification:3.5.4-rc.11")
        coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
    }
    ```
@@ -47,16 +49,16 @@ Instale la SDK en los proyectos nativos de su app y registre el bridge que llama
    ./gradlew :app:dependencyInsight --configuration debugRuntimeClasspath --dependency ai.becomedigital:identity-verification
    ```
 
-Gradle descarga el AAR y las dependencias transitivas declaradas en Maven Central. Si migra desde un AAR local, retire su declaración `files` o `fileTree` para Become y los enlaces manuales que usaba la distribución anterior. Conserve las dependencias que su app usa directamente. Revise la [guía nativa de Android](https://github.com/Becomedigital/BecomeDigitalSDKAutoCaptureOCR-Android/blob/main/INSTALACION.md) y, si su variante de producción usa minificación, la [configuración de R8](https://github.com/Becomedigital/BecomeDigitalSDKAutoCaptureOCR-Android/blob/main/docs/R8.md).
+Gradle descarga el AAR y las dependencias transitivas declaradas en Maven Central. Si migra desde un AAR local, retire su declaración `files` o `fileTree` para Become y los enlaces manuales que usaba la distribución anterior. Conserve las dependencias que su app usa directamente. Revise la [guía nativa de Android](https://github.com/Becomedigital/BecomeDigitalSDKAutoCaptureOCR-Android/blob/3.5.4-rc.11/INSTALACION.md) y, si su variante de producción usa minificación, la [configuración de R8](https://github.com/Becomedigital/BecomeDigitalSDKAutoCaptureOCR-Android/blob/3.5.4-rc.11/docs/R8.md).
 
 ## iOS con Swift Package Manager
 
 1. Instale los Pods de React Native según la configuración de su app y abra el archivo `.xcworkspace` en Xcode. Establezca la versión mínima de iOS del target de la app en `16.0` o posterior.
-2. En **File > Add Package Dependencies**, ingrese `https://github.com/Becomedigital/BecomeDigitalSDKAutoCaptureOCR-iOS.git`. Seleccione **Exact Version** e indique `5.3.2`.
+2. En **File > Add Package Dependencies**, ingrese `https://github.com/Becomedigital/BecomeDigitalSDKAutoCaptureOCR-iOS.git`. Seleccione **Exact Version** e indique `5.3.5-rc.9`.
 3. Agregue el producto `BDIdentityVerification` al target que compila el bridge. Compruebe la versión en **Package Dependencies** y el producto en **Link Binary With Libraries**. Conserve el `Package.resolved` del proyecto.
 4. Agregue `com.become.blinkid.key.txt`, emitido para el **Bundle Identifier** de su app, a **Copy Bundle Resources** del mismo target. En el demo, ubíquelo en `ios/Application/Resources/`. Declare `NSCameraUsageDescription` en `Info.plist` con un texto que explique el uso de la cámara.
 
-SPM descarga la SDK y sus dependencias. Si migra desde un XCFramework local, quite su referencia de enlace y de los frameworks integrados, así como los paquetes agregados solo para esa distribución. Mantenga CocoaPods para React Native y las dependencias que su app usa directamente. Consulte la [guía nativa de iOS](https://github.com/Becomedigital/BecomeDigitalSDKAutoCaptureOCR-iOS/blob/main/INSTALACION.md).
+SPM descarga la SDK y sus dependencias. Si migra desde un XCFramework local, quite su referencia de enlace y de los frameworks integrados, así como los paquetes agregados solo para esa distribución. Mantenga CocoaPods para React Native y las dependencias que su app usa directamente. Consulte la [guía nativa de iOS](https://github.com/Becomedigital/BecomeDigitalSDKAutoCaptureOCR-iOS/blob/5.3.5-rc.9/INSTALACION.md).
 
 ## Registrar y comprobar el bridge
 

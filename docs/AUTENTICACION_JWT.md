@@ -25,7 +25,9 @@ Content-Type: application/json
 }
 ```
 
-Repita la solicitud con `verification:get`. Tome `access_token` de cada respuesta y entregue los dos JWT sin el prefijo `Bearer`, para el mismo ambiente y contrato. El servicio de sesión autentica al usuario de la app, resuelve el contrato y el usuario de la verificación, obtiene ambos tokens y los devuelve juntos. Consulte la [autenticación pública de la API](https://becomedigital.gitbook.io/kyc_api_es/authentication) y el [endpoint de obtención de tokens](https://becomedigital.gitbook.io/kyc_api_es/endpoints/auth).
+Repita la solicitud con `verification:get`. Compruebe que ambas respuestas incluyan un `access_token` no vacío. La API puede responder con HTTP 200 cuando las credenciales están inactivas. Si falta algún token, el backend debe devolver un error y la app debe mantener cerrada la SDK. Entregue los dos JWT sin el prefijo `Bearer`, para el mismo ambiente y contrato.
+
+El servicio de sesión autentica al usuario de la app, resuelve el contrato y el usuario de la verificación, obtiene ambos tokens y los devuelve juntos. Consulte la [autenticación pública de la API](https://becomedigital.gitbook.io/kyc_api_es/authentication) y el [endpoint de obtención de tokens](https://becomedigital.gitbook.io/kyc_api_es/endpoints/auth).
 
 ## Regla para las credenciales de prueba
 
@@ -107,7 +109,7 @@ config.setPreventScreenCapture(true)
 BecomeResponseManager.getInstance().startAuthentication(activity, config)
 ```
 
-Consulte la [autenticación JWT de Android](https://github.com/Becomedigital/BecomeDigitalSDKAutoCaptureOCR-Android/blob/main/AUTENTICACION.md). Si usa `setJwt(...)`, asigne después `verificationResultsJwt`, porque reemplazar el token principal elimina el de consulta anterior.
+Consulte la [autenticación JWT de Android](https://github.com/Becomedigital/BecomeDigitalSDKAutoCaptureOCR-Android/blob/3.5.4-rc.11/AUTENTICACION.md). Si usa `setJwt(...)`, asigne después `verificationResultsJwt`, porque reemplazar el token principal elimina el de consulta anterior.
 
 ## Configurar el bridge iOS
 
@@ -126,7 +128,7 @@ let verification = BecomeDigitalSDK(bdivConfig: config, delegate: self)
 verification.startVerification()
 ```
 
-Conserve la instancia de `BecomeDigitalSDK` mientras el flujo esté activo. Consulte la [autenticación JWT de iOS](https://github.com/Becomedigital/BecomeDigitalSDKAutoCaptureOCR-iOS/blob/main/AUTENTICACION.md).
+Conserve la instancia de `BecomeDigitalSDK` mientras el flujo esté activo. Consulte la [autenticación JWT de iOS](https://github.com/Becomedigital/BecomeDigitalSDKAutoCaptureOCR-iOS/blob/5.3.5-rc.9/AUTENTICACION.md).
 
 ## Validación, errores y reintentos
 
